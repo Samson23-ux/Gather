@@ -1,0 +1,13 @@
+// use prisma-8
+model User {
+  id             Uuid         @id @onCreate(uuid(7))
+  email          String       @unique
+  name           String
+  hashedPassword String       @unique
+  roleId         Uuid
+  role           Role         @relation(fields: [roleId], references: [id])
+  createdAt      DateTime     @default(sql`NOW()`)
+  events         Event[]?
+  attendees      Attendees[]?
+  waitlists      Waitlist[]?
+}

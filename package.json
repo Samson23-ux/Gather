@@ -1,0 +1,29 @@
+{
+  "name": "gather",
+  "version": "1.0.0",
+  "description": "An event RSVP and capacity API",
+  "license": "ISC",
+  "author": "Samson Ajifowoke",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db-format": "npx prisma contract format"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "^8.0.0-rc.28",
+    "argon2": "^0.45.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jose": "^6.3.0",
+    "redis": "^6.4.0",
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "argon2@0.45.2": true,
+    "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "prisma": "^8.0.0-rc.42"
+  }
+}

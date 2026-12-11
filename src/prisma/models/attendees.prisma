@@ -1,0 +1,9 @@
+// use prisma-8
+model Attendees {
+  id        Uuid     @id @onCreate(uuid(7))
+  eventId   Uuid
+  userId    Uuid
+  event     Event    @relation(fields: [eventId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(sql`NOW()`)
+}

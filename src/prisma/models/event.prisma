@@ -1,0 +1,17 @@
+// use prisma-8
+model Event {
+  id              Uuid      @id @onCreate(uuid(7))
+  name            String
+  description     Text
+  userId          Uuid
+  organizer       User      @relation(fields: [userId], references: [id])
+  totalCapacity   Int
+  currentCapacity Int       @default(0)
+  status          String
+  eventDate       Date
+  updatedAt       DateTime? @onUpdate(now())
+  createdAt       DateTime  @default(sql`NOW()`)
+  attendees      Attendees[]?
+  waitlists      Waitlist[]?
+
+}
